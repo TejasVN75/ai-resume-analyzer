@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your History</h2>
+
+{% for r in reports %}
+<div class="card history-card">
+    <!-- these 4 lines are always visible -->
+    <p><strong>Resume:</strong> {{ r.resume[:100] }}...</p>
+    <p><strong>Skills:</strong> {{ r.result.get("skills", [])[:4] | join(", ") }}</p>
+    <p><strong>Missing:</strong> {{ r.result.get("missing_skills", [])[:3] | join(", ") }}</p>
+    <p><strong>Roadmap:</strong> {{ r.result.get("roadmap", [])[:2] | join(", ") }}</p>
+
+    <!-- hidden until View more is clicked -->
+    <div class="more-content" style="display:none;">
+        <hr>
+        <h3>Skills</h3>
+        <ul>{% for s in r.result.get("skills", []) %}<li>{{ s }}</li>{% endfor %}</ul>
+
+        <h3>Missing Skills</h3>
+        <ul>{% for s in r.result.get("missing_skills", []) %}<li>{{ s }}</li>{% endfor %}</ul>
+
+        <h3>Roadmap</h3>
+        <ul>{% for s in r.result.get("roadmap", []) %}<li>{{ s }}</li>{% endfor %}</ul>
+
+        <h3>Interview Questions</h3>
+        <ul>{% for s in r.result.get("interview_questions", []) %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+
+    <button type="button" class="view-more-btn" onclick="toggleMore(this)">View more</button>
+</div>
+{% else %}
+<p>No reports yet. Go analyze a resume first!</p>
+{% endfor %}
+
+<script>
+function toggleMore(btn) {
+    const box = btn.previousElementSibling;
+    const open = box.style.display === "block";
+    box.style.display = open ? "none" : "block";
+    btn.textContent = open ? "View more" : "View less";
+}
+</script>
+{% endblock %}
